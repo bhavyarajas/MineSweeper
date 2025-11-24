@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Minesweeper</title>
+    <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #000000;
+      }
+      #app-container {
+        width: 500px;      /* adjust to your liking */
+        height: 500px;     /* key: give it a real height */
+        margin: 20px auto;
+        border-top: 2px solid #000;
+        border-left: 2px solid #000;
+        border-right: 2px solid #000;
+        border-bottom: 2px solid #000;
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app-container"
+        style="width: 500px; height: 500px; margin: 20px auto; border: 1px solid #000;">
+    </div>
+
+    <p id="info-message"
+      style="text-align: center; font-family: sans-serif; margin-top: 16px; color:white;">
+      Hi, welcome to Minesweeper. If you don't see the game, try refreshing the page.
+    </p>
+
+    <script>
+      (async function () {
+        console.log("Starting CheerpJ init...");
+        await cheerpjInit({ version: 17 });
+
+        console.log("CheerpJ initialized, creating display...");
+        cheerpjCreateDisplay(-1, -1, document.getElementById("app-container"));
+
+        console.log("Display created, running JAR...");
+        await cheerpjRunJar("/app/minesweeper.jar");
+        console.log("Finished cheerpjRunJar");
+
+        function checkIfClosed() {
+          cheerpjGetAllFrames().then(frames => {
+            const msg = document.getElementById("info-message");
+            if (!msg) return;
+
+            // Show message ONLY if no game window exists
+            msg.style.display = frames.length === 0 ? "block" : "none";
+          });
+        }
+
+        setInterval(checkIfClosed, 1000);
+      })();
+    </script>
+  </body>
+</html>
